@@ -1,0 +1,68 @@
+SEC.push({id:'s2',no:'2',title:'Cell Types: Prokaryotic & Eukaryotic, Plant & Animal',ar:'أنواع الخلايا',color:'#0f8a6a',
+intro:'السكشن ده كله مقارنات: بروكاريوت ضد يوكاريوت، وخلية نباتية ضد حيوانية، والبلاستيدات وأنواعها. اكتر حاجة بتيجي في الامتحان هي الجدولين.',
+cards:[
+{t:'Objectives',img:['s2-02'],pts:[
+['Differentiate between prokaryotic and eukaryotic cells.','تفرق بين البروكاريوت واليوكاريوت.'],
+['Compare and contrast the structural and functional similarities and differences between plant and animal cells.','تقارن الخلية النباتية بالحيوانية.'],
+['Illustrate plastids and their types.','تشرح البلاستيدات وأنواعها.']]},
+{t:'Cell types – two main classes',img:['s2-03'],pts:[
+['Cell is the fundamental unit of life. It is divided into two main classes, initially defined by whether they contain a nucleus.','الخلية نوعين، والفرق الأساسي: فيها نواة ولا لأ.'],
+['1. Prokaryotic cells: lack a nuclear envelope (no conventional nucleus).','بروكاريوت: مفيش غلاف نووي (مفيش نواة حقيقية).'],
+['2. Eukaryotic cells: contain a nucleus where genetic material (DNA) is present.','يوكاريوت: فيها نواة جواها الـ DNA.']]},
+{t:'Prokaryotic cells',img:['s2-04'],star:1,pts:[
+['Prokaryotic = Greek for "before nucleus".','Pro = قبل، karyon = نواة: "قبل النواة".'],
+['Very little visible internal organization.','تنظيم داخلي قليل جدًا.'],
+['Small (1-2 µm in length).','صغيرة (1-2 ميكرون). (في جدول المقارنة مكتوب 1-10 µm).'],
+['They lack a nucleus, mitochondria, or any other membrane-bound organelle.','مفيهاش نواة ولا ميتوكوندريا ولا أي عضية ليها غشاء.'],
+['Example: Bacteria and archaea.','أمثلة: البكتيريا والـ archaea.']]},
+{t:'Prokaryotic cell structure',img:['s2-05','s2-09'],star:1,tbl:{head:['Structure','Function'],rows:[
+['Cell wall','Provide shape and protection to cell'],
+['Pili','Organ for the exchange of genetic material from one bacterium to another'],
+['Capsule','Sticky projections that cover cell wall and provide protection from phagocytosis, chemicals and dehydration'],
+['Flagellum','A "whip-like" structure that helps in movement'],
+['Plasma membrane','A thin, flexible asymmetrical "sac" that holds the cytoplasm and serves as a passageway for anything that enters or leaves the cell such as nutrients and gases'],
+['Cytoplasm','Contains organelles'],
+['Nucleoid (nuclear body)','Area of the cytoplasm where the DNA strand is located'],
+['Plasmid','Extra-chromosomal piece of DNA; often the site of genes that code for resistance to antibiotics'],
+['Ribosome','Protein synthesis; the type of proteins depends on the bacterial genes (e.g., enzymes, toxins, resistance proteins)']]},
+pts:[['Pili = exchange of genetic material. Flagellum = movement. Capsule = protection from phagocytosis.','فرّق: Pili لتبادل المادة الوراثية، Flagellum للحركة، Capsule للحماية من البلعمة والكيماويات والجفاف.'],
+['Plasmid = extra-chromosomal DNA → antibiotic resistance genes.','البلازميد: DNA زيادة برّه الكروموسوم، وعليه جينات مقاومة المضادات الحيوية.']]},
+{t:'Eukaryotic cells',img:['s2-06','s2-07'],star:1,pts:[
+['Eukaryotic = Greek "with a nucleus": Eu means true and kary means nucleus.','Eu = حقيقي، kary = نواة: "نواة حقيقية".'],
+['Contain a nucleus, which houses the cell\'s genetic material (DNA).','فيها نواة جواها الـ DNA.'],
+['Typically larger and more structured than prokaryotic cells, allowing for greater complexity and compartmentalization of cellular processes.','أكبر وأكتر تنظيمًا، وده بيسمح بتعقيد أكبر وتقسيم العمليات لأماكن (compartmentalization).'],
+['They have various specialized organelles such as mitochondria, the endoplasmic reticulum and the Golgi apparatus.','فيها عضيات متخصصة: ميتوكوندريا، ER، جولجي.'],
+['Examples: Plants and Animals.','أمثلة: النبات والحيوان.'],
+['Animal cell structure (diagram): cell membrane, chromatin, nucleolus, nucleus, mitochondria, peroxisome, rough ER, ribosomes, vacuole, centrosome, microtubules, lysosome, smooth ER, Golgi apparatus, Golgi vesicle, cytoplasm.','أجزاء الخلية الحيوانية في الرسمة.']]},
+{t:'Prokaryotic vs Eukaryotic',img:['s2-08','s2-09'],star:1,tbl:{head:['Feature','Prokaryotic','Eukaryotic'],rows:[
+['Nucleus','Absent','Has a membrane-bound nucleus'],
+['Cell size','Smaller (1-10 µm)','Larger (10-100 µm)'],
+['DNA','Circular, free-floating in cytoplasm (nucleoid region)','Linear, in the nucleus'],
+['Organelles','Absent','Many membrane-bound organelles (e.g., mitochondria, Golgi)'],
+['Reproduction','Asexual (binary fission)','Mostly sexual (mitosis, meiosis)'],
+['Cell wall','Present (peptidoglycan in bacteria)','Present in plants, fungi (cellulose or chitin)'],
+['Example','Bacteria, archaea','Plants and Animals']]},
+tip:'احفظ: DNA في البروكاريوت دائري وحر في الـ nucleoid، وفي اليوكاريوت خطي جوه النواة. جدار البكتيريا peptidoglycan، والنبات cellulose، والفطريات chitin.'},
+{t:'Plant cell',img:['s2-10'],pts:[
+['A plant cell is a type of eukaryotic cell.','الخلية النباتية نوع من اليوكاريوت.'],
+['Unique features: a cell wall · chloroplasts (photosynthesis) · plastids.','مميزاتها: جدار خلوي، بلاستيدات خضرا للبناء الضوئي، بلاستيدات.']]},
+{t:'Plastids and their types',img:['s2-11'],star:1,pts:[
+['Plastids are double membrane-bound organelles found inside plants and some algae, primarily responsible for activities related to making and storing food.','البلاستيدات عضيات ليها غشاءين، موجودة في النبات وبعض الطحالب، شغلتها عمل الغذاء وتخزينه.'],
+['Most common: chloroplasts, chromoplasts, gerontoplasts and leucoplasts.','أشهرها: كلوروبلاست، كروموبلاست، جيرونتوبلاست، ليوكوبلاست.'],
+['Chloroplast: photosynthesis, biosynthesis · Chromoplast: pigment storage · Leucoplast: storage and biosynthesis.','كلوروبلاست = بناء ضوئي. كروموبلاست = تخزين الصبغات. ليوكوبلاست = تخزين.'],
+['Proplastid: precursor to all plastids · Etioplast: pre-chloroplast (light precursor) · Gerontoplast: degenerating chloroplast.','بروبلاستيد = أصل كل البلاستيدات. إيتيوبلاست = قبل الكلوروبلاست (محتاج ضوء). جيرونتوبلاست = كلوروبلاست بيتحلل (عجوز: geronto).']],
+tip:'Chromo = لون (صبغات). Leuco = أبيض (تخزين). Geronto = عجوز (بيتحلل). Pro = أول (أصل الكل). Etio = قبل الضوء.'},
+{t:'Plant cell vs Animal cell',img:['s2-12','s2-13'],star:1,tbl:{head:['Organelle','Plant cell','Animal cell'],rows:[
+['Cell wall','Made of cellulose, present in almost all cells','Absent'],
+['Plastids','Present (leucoplasts, chloroplasts, chromoplasts)','Absent'],
+['Chloroplasts','Present, to prepare their own food','Absent'],
+['Vacuoles','Present and contain cell sap','Usually absent, or one or more small vacuoles'],
+['Mitochondria','Present along with chloroplasts; mitochondria = cellular respiration (ATP), chloroplasts = photosynthesis; both complement each other','Present, responsible for energy production'],
+['Nucleus','May be located at the edge of the cell (because of the central vacuole)','Usually located centrally'],
+['Golgi bodies','Many simpler units of Golgi called dictyosomes','A single highly elaborate Golgi complex'],
+['Centrioles','Present only in lower plant forms','Present'],
+['Lysosome','Not evident','Occur in cytoplasm']]},
+pts:[['Both have: nucleus, cell membrane, mitochondria, ribosomes.','المشترك بينهم (في الرسمة): نواة، غشاء خلوي، ميتوكوندريا، ريبوسومات.'],
+['Plant only (diagram): large central vacuole, chloroplasts, cell wall. Animal only: lysosomes, small vacuoles.','النبات بس: فجوة كبيرة في النص، كلوروبلاست، جدار. الحيوان: ليسوسومات، فجوات صغيرة.']],
+tip:'نواة النبات على الجنب عشان الفجوة الكبيرة زاحماها في النص. وجولجي النبات وحدات صغيرة اسمها dictyosomes.'}
+]});
