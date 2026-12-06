@@ -144,3 +144,11 @@ footer{background:transparent;border:0;padding:10px 0 26px}
 .hero2-stats>div{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:14px;text-align:center}
 .hero2-stats b{display:block;font:800 26px var(--fe)}.hero2-stats span{font:600 13px var(--fd);color:var(--mut)}
 .tabbar a{font-size:11px}
+
+.verse{text-align:center;margin:4px auto 18px;padding:18px 16px 16px;max-width:620px;position:relative}
+.verse:before,.verse:after{content:"";position:absolute;left:50%;transform:translateX(-50%);height:1px;width:min(70%,360px);background:linear-gradient(90deg,transparent,#a5740d88,transparent)}
+.verse:before{top:0}.verse:after{bottom:0}
+.salla{font:700 17px "Aref Ruqaa",var(--fd);color:#a5740d}
+.ayah{font:400 clamp(30px,6vw,44px)/1.9 "Amiri Quran","Amiri",serif;color:#17324f;margin-top:2px}
+.ayah .orn{color:#a5740d;font-size:.85em}
+.vref{font:600 12.5px var(--fd);color:var(--mut);margin-top:2px}

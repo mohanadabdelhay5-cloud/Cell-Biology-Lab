@@ -1,7 +1,7 @@
 function secProg(id){const d=ST.get('read_'+id,{});return Object.keys(d).length}
 function pageHome(){
  const tot=SECS.reduce((a,x)=>a+(SECN[x[0]]||0),0),rd=SECS.reduce((a,x)=>a+secProg(x[0]),0),last=ST.get('last',null),lm=last&&secOf(last);
- $('#app').innerHTML=`<section class="hero2"><div><span class="kicker">Cell Biology · MD-114 · الامتحان العملي (ورقي)</span>
+ $('#app').innerHTML=`<div class="verse"><div class="salla">صلِّ على النبي ﷺ</div><div class="ayah"><span class="orn">﴿</span> وَقُل رَّبِّ زِدْنِي عِلْمًا <span class="orn">﴾</span></div><div class="vref">سورة طه · ١١٤</div></div><section class="hero2"><div><span class="kicker">Cell Biology · MD-114 · الامتحان العملي (ورقي)</span>
  <h1 style="margin-top:12px">سكاشن الـ Cell Biology كلها<br><span class="grad">تفهمها، تشوفها، وتمتحن نفسك فيها</span></h1>
  <p class="sub" style="margin-top:10px;max-width:640px;font-size:16px">كل سلايد مشروح بالإنجليزي وتحته العربي، كل صور السكاشن، تجارب على الشاشة بتفهّمك أسئلة الامتحان الورقي، و${BANKN} سؤال بإجاباتهم.</p>
  <div class="row" style="margin-top:16px">${lm?`<a class="btn pri" href="${last}.html">كمّل من سكشن ${lm[1]}: ${esc(lm[3])}</a>`:'<a class="btn pri" href="s1.html">ابدأ من سكشن 1</a>'}<a class="btn" href="#how">إزاي أستخدم الموقع؟</a></div></div>
