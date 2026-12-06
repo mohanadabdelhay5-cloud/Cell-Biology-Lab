@@ -1,7 +1,7 @@
 function secProg(id){const d=ST.get('read_'+id,{});return Object.keys(d).length}
 function pageHome(){
  const tot=SECS.reduce((a,x)=>a+(SECN[x[0]]||0),0),rd=SECS.reduce((a,x)=>a+secProg(x[0]),0),last=ST.get('last',null),lm=last&&secOf(last);
- $('#app').innerHTML=`<div class="verse"><div class="salla">صلِّ على النبي ﷺ</div><div class="ayah"><span class="orn">﴿</span> وَقُل رَّبِّ زِدْنِي عِلْمًا <span class="orn">﴾</span></div><div class="vref">سورة طه · ١١٤</div></div><section class="hero2"><div><span class="kicker">Cell Biology · MD-114 · الامتحان العملي (ورقي)</span>
+ $('#app').innerHTML=`<div class="verse vwait" id="verse"><div class="salla">صلِّ على النبي ﷺ</div><div class="ayah"><span class="orn">﴿</span> وَقُل رَّبِّ زِدْنِي عِلْمًا <span class="orn">﴾</span></div><div class="vref">سورة طه · ١١٤</div></div><section class="hero2"><div><span class="kicker">Cell Biology · MD-114 · الامتحان العملي (ورقي)</span>
  <h1 style="margin-top:12px">سكاشن الـ Cell Biology كلها<br><span class="grad">تفهمها، تشوفها، وتمتحن نفسك فيها</span></h1>
  <p class="sub" style="margin-top:10px;max-width:640px;font-size:16px">كل سلايد مشروح بالإنجليزي وتحته العربي، كل صور السكاشن، تجارب على الشاشة بتفهّمك أسئلة الامتحان الورقي، و${BANKN} سؤال بإجاباتهم.</p>
  <div class="row" style="margin-top:16px">${lm?`<a class="btn pri" href="${last}.html">كمّل من سكشن ${lm[1]}: ${esc(lm[3])}</a>`:'<a class="btn pri" href="s1.html">ابدأ من سكشن 1</a>'}<a class="btn" href="#how">إزاي أستخدم الموقع؟</a></div></div>
@@ -20,7 +20,9 @@ function pageHome(){
  <div><h3>جرّب</h3><p class="sub">في «جرّب وافهم» حلّل فصيلة دم، وشوف الكرة بتتكسر، واحسب نقاوة الـ DNA بإيدك.</p></div>
  <div><h3>اتدرب وامتحن</h3><p class="sub">حل أسئلة السكشن في «الأسئلة»، وبعدين اعمل امتحان على السكاشن اللي تختارها.</p></div></div>
  <div class="banner"><span class="di">${ic('exam',20)}</span><div><b style="font:700 15px var(--fd)">الامتحان العملي ورقي</b><div class="sub">مفيش معمل حقيقي هنا. صفحة «جرّب وافهم» تجارب على الشاشة بس، عشان تفهم الفكرة وتعرف تجاوب أي سؤال ورقي عنها (تحليل فصيلة من رسمة، أرقام الهشاشة، مسائل الـ DNA).</div></div></div>
- <h2>السكاشن</h2><div class="seclist">${SECS.map(x=>tile(x)).join('')}</div>`}
+ <h2>السكاشن</h2><div class="seclist">${SECS.map(x=>tile(x)).join('')}</div>`;
+ function showVerse(){const v=document.getElementById('verse');if(v)v.classList.remove('vwait')}
+ try{Promise.race([Promise.all([document.fonts.load('40px "Amiri Quran"','وَقُل رَّبِّ'),document.fonts.load('700 18px Amiri','صلِّ')]),new Promise(r=>setTimeout(r,1400))]).then(showVerse,showVerse)}catch(e){showVerse()}}
 function tile(x){const n=SECN[x[0]]||1,r=secProg(x[0]);return `<a class="sec-tile" href="${x[0]}.html"><div class="row"><span class="no" style="background:${x[4]}">${x[1]}</span><span class="sub" style="font-size:12.5px;margin-inline-start:auto">${r}/${n} كارت</span></div><h3>${esc(x[2])}</h3><p>${esc(x[3])}</p><div class="bar"><i style="width:${r/n*100}%"></i></div></a>`}
 function pageSections(){$('#app').innerHTML=`<h1>الشرح</h1><p class="sub">اختار السكشن. كل كارت فيه المعلومة زي ما هي في السلايد، وتحتها الشرح بالعربي، وصورة السلايد نفسها.</p>
  ${howto('sec','إزاي تذاكر السكشن',['افتح السكشن، وفوق هتلاقي فهرس بكل الكروت. اللي عليه ★ مهم للامتحان.','في كل كارت: السطر الإنجليزي هو كلام السلايد بالظبط، وتحته الشرح بالعربي.','دوس على صورة السلايد عشان تكبّرها.','لما تفهم الكارت دوس «فهمتها»، والشريط بيوريك فاضل كام.','في آخر كل سكشن فيه اختبار سريع من 5 أسئلة.'])}
