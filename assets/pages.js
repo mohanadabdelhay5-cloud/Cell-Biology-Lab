@@ -9,6 +9,7 @@ function pageHome(){
  <h2>ابدأ من هنا</h2>
  <div class="grid g3">
  <a class="door" href="sections.html" style="background:linear-gradient(140deg,#2456d6,#1b3f9e)"><span class="di">${ic('book',24)}</span><b>الشرح</b><span>كل سكشن كروت: كلام السلايد بالإنجليزي، وتحته الشرح بالعربي، وصورة السلايد.</span></a>
+ <a class="door" href="lectures.html" style="background:linear-gradient(140deg,#c2362b,#16202c)"><span class="di">${ic('book',24)}</span><b>شرح المحاضرات (جديد)</b><span>المحاضرات التسعة، وخريطة واحدة تربطها: دورة الخلية، النسخ، الـ Apoptosis، والسرطان.</span></a>
  <a class="door" href="atlas.html" style="background:linear-gradient(140deg,#12865a,#0b5c3d)"><span class="di">${ic('photo',24)}</span><b>الصور (الأطلس)</b><span>${ATLAS.length} صورة من السكاشن. كبّرها وقلّب بينها، لأن أي رسمة ممكن تيجي في سؤال.</span></a>
  <a class="door" href="lab.html" style="background:linear-gradient(140deg,#c2410c,#8f2d07)"><span class="di">${ic('flask',24)}</span><b>جرّب وافهم</b><span>تجارب على الشاشة (فصيلة الدم، الأسموزية، حسابات الـ DNA) عشان تحل أسئلتها في الورقة.</span></a></div>
  <div class="grid g2" style="margin-top:12px">
@@ -24,7 +25,9 @@ function pageHome(){
  function showVerse(){const v=document.getElementById('verse');if(v)v.classList.remove('vwait')}
  try{Promise.race([Promise.all([document.fonts.load('40px "Amiri Quran"','وَقُل رَّبِّ'),document.fonts.load('700 18px Amiri','صلِّ')]),new Promise(r=>setTimeout(r,1400))]).then(showVerse,showVerse)}catch(e){showVerse()}}
 function tile(x){const n=SECN[x[0]]||1,r=secProg(x[0]);return `<a class="sec-tile" href="${x[0]}.html"><div class="row"><span class="no" style="background:${x[4]}">${x[1]}</span><span class="sub" style="font-size:12.5px;margin-inline-start:auto">${r}/${n} كارت</span></div><h3>${esc(x[2])}</h3><p>${esc(x[3])}</p><div class="bar"><i style="width:${r/n*100}%"></i></div></a>`}
-function pageSections(){$('#app').innerHTML=`<h1>الشرح</h1><p class="sub">اختار السكشن. كل كارت فيه المعلومة زي ما هي في السلايد، وتحتها الشرح بالعربي، وصورة السلايد نفسها.</p>
+function pageSections(){$('#app').innerHTML=`<h1>الشرح</h1><p class="sub">عندك اختيارين: شرح السكاشن، أو شرح المحاضرات.</p>
+ <div class="choose2"><a class="choice on" href="#secs" style="background:linear-gradient(140deg,#2456d6,#1b3f9e)"><b>📘 شرح السكاشن</b><span>السكاشن الـ 8 كروت وصور (تحت).</span></a><a class="choice" href="lectures.html" style="background:linear-gradient(140deg,#c2362b,#16202c)"><b>🎓 شرح المحاضرات</b><span>المحاضرات التسعة + خريطة رحلة الخلية والإنزيمات والأسئلة ←</span></a></div>
+ <h2 id="secs">شرح السكاشن</h2><p class="sub">اختار السكشن. كل كارت فيه المعلومة زي ما هي في السلايد، وتحتها الشرح بالعربي، وصورة السلايد نفسها.</p>
  ${howto('sec','إزاي تذاكر السكشن',['افتح السكشن، وفوق هتلاقي فهرس بكل الكروت. اللي عليه ★ مهم للامتحان.','في كل كارت: السطر الإنجليزي هو كلام السلايد بالظبط، وتحته الشرح بالعربي.','دوس على صورة السلايد عشان تكبّرها.','لما تفهم الكارت دوس «فهمتها»، والشريط بيوريك فاضل كام.','في آخر كل سكشن فيه اختبار سريع من 5 أسئلة.'])}
  <div class="seclist" style="margin-top:16px">${SECS.map(x=>tile(x)).join('')}</div>`}
 function secBtns(f,fn){return `<div class="seg" style="margin-top:12px">${SECS.map(x=>`<button class="${f==x[0]?'on':''}" onclick="${fn}('${x[0]}')">${x[1]}${x[0]=='s7me'?' Meiosis':x[0]=='s7mi'?' Mitosis':''}</button>`).join('')}</div>`}
