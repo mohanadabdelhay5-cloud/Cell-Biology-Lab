@@ -42,7 +42,7 @@ function renderLec(k){
   return h+'</article>'};
  $('#app').innerHTML=ltNav('')+`<div class="shero" style="background:linear-gradient(135deg,${L.color},${L.color}cc)"><span class="kicker" style="background:#ffffff26;border-color:#ffffff40;color:#fff">${L.no.length==1&&/\d/.test(L.no)?'Lecture '+L.no:esc(L.t)} · ${esc(L.dr)}</span>
   <h1 class="en" style="text-align:left;margin-top:10px">${esc(L.t)}</h1><p>${esc(L.ar)}</p>
-  <div class="row" style="margin-top:12px"><a class="btn sm" href="lecquiz.html#${k}">أسئلة المحاضرة</a><a class="btn sm" href="journey.html">مكانها في الخريطة</a></div></div>
+  <div class="row" style="margin-top:12px"><a class="btn sm" href="lecquiz.html#${k}">أسئلة المحاضرة</a><a class="btn sm" href="journey.html${({l6:'#cp1',l7:'#s',la:'#apo',lc:'#can'})[k]||''}">مكانها في الخريطة</a></div></div>
   <div class="pager"><button class="btn" id="pv">→ اللي قبله</button><select id="jump" aria-label="اختار الكارت">${L.cards.map((c,j)=>`<option value="${j}">${j+1}. ${esc(c.t)}${c.star?' ★':''}</option>`).join('')}</select><button class="btn pri" id="nx">اللي بعده ←</button></div>
   <div class="bar" style="margin:0 0 10px"><i id="pb"></i></div>
   <div id="cardbox"></div>
@@ -58,61 +58,6 @@ function renderLec(k){
  $('#jump').onchange=e=>show(+e.target.value,1);
  let sx=null;box.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});box.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>70){dx<0?show(cur-1,-1):show(cur+1,1)}});
  show(cur,1)}
-
-/* ---------- BIG MAP ---------- */
-function mapSVG(){
- const cx=180,cy=205,r=98,P=a=>[cx+r*Math.cos(a*Math.PI/180),cy+r*Math.sin(a*Math.PI/180)];
- const node=(id,a,t,c,big)=>{const[x,y]=P(a);return `<g class="mn" onclick="goSt('${id}')"><circle cx="${x}" cy="${y}" r="${big?30:24}" fill="${c}"/><text x="${x}" y="${y+5}" text-anchor="middle" class="mt">${t}</text></g>`};
- const cp=(id,a,n)=>{const[x,y]=P(a);return `<g class="mn" onclick="goSt('${id}')"><rect x="${x-13}" y="${y-13}" width="26" height="26" rx="4" transform="rotate(45 ${x} ${y})" fill="#d97706" stroke="#fff" stroke-width="2.5"/><text x="${x}" y="${y+5}" text-anchor="middle" class="mt" style="font-size:12px">${n}</text></g>`};
- const[a1x,a1y]=P(180),[a2x,a2y]=P(0);
- return `<svg viewBox="0 0 360 420" class="mapsvg" role="img" aria-label="Cell cycle map">
- <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16202c"/></marker><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2362b"/></marker></defs>
- <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#16202c" stroke-width="3" stroke-dasharray="2 0"/>
- <path d="M${P(100)[0]} ${P(100)[1]} A${r} ${r} 0 0 1 ${P(112)[0]} ${P(112)[1]}" fill="none" stroke="#16202c" stroke-width="3" marker-end="url(#ar)"/>
- <path d="M${P(270)[0]} ${P(270)[1]} A${r} ${r} 0 0 1 ${P(285)[0]} ${P(285)[1]}" fill="none" stroke="#16202c" stroke-width="3" marker-end="url(#ar)"/>
- <path d="M${a1x} ${a1y-14} C 40 110, 110 70, 150 52" fill="none" stroke="#c2362b" stroke-width="2.4" stroke-dasharray="6 5" marker-end="url(#arr)"/>
- <path d="M${a2x} ${a2y-14} C 320 110, 250 70, 210 52" fill="none" stroke="#c2362b" stroke-width="2.4" stroke-dasharray="6 5" marker-end="url(#arr)"/>
- <g class="mn" onclick="goSt('apo')"><rect x="110" y="14" width="140" height="40" rx="12" fill="#c2362b"/><text x="180" y="39" text-anchor="middle" class="mt">Apoptosis</text></g>
- <text x="58" y="98" text-anchor="middle" class="ml" fill="#c2362b">مااتصلحش</text><text x="302" y="98" text-anchor="middle" class="ml" fill="#c2362b">مااتصلحش</text>
- <path d="M${cx} ${cy+r+16} L${cx} 372" stroke="#16202c" stroke-width="2.4" stroke-dasharray="6 5" marker-end="url(#ar)"/>
- <text x="${cx-12}" y="352" text-anchor="end" class="ml">p53 بايظ</text>
- <g class="mn" onclick="goSt('can')"><rect x="120" y="374" width="120" height="38" rx="12" fill="#16202c"/><text x="180" y="398" text-anchor="middle" class="mt">Cancer</text></g>
- <g class="mn" onclick="goSt('g0')"><circle cx="40" cy="330" r="22" fill="#64748b"/><text x="40" y="335" text-anchor="middle" class="mt">G0</text></g>
- <path d="M58 318 L${P(135)[0]-22} ${P(135)[1]+16}" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
- ${node('g1',135,'G1','#2456d6',1)}${cp('cp1',180,'1')}${node('s',225,'S','#12865a')}${node('g2',315,'G2','#0891b2')}${cp('cp2',0,'2')}${node('m',45,'M','#7c3aed')}${cp('cp3',90,'3')}
- <text x="${cx}" y="${cy-8}" text-anchor="middle" class="mc">Cyclin–CDK</text><text x="${cx}" y="${cy+14}" text-anchor="middle" class="ml" style="font-size:11.5px">بيحرّك الدورة</text>
- </svg>`}
-function goSt(id){const e=document.getElementById('st-'+id);if(!e)return;if(e.tagName=='DETAILS')e.open=true;e.scrollIntoView({behavior:'smooth',block:'start'});e.classList.add('flash');setTimeout(()=>e.classList.remove('flash'),1400)}
-function pageJourney(){
- const subBtns=s=>s?`<div class="subs">${s.map(p=>`<a class="subbtn" href="paths.html#${p}" style="--c:${PATHS[p].color}">⛓️ ${esc(PATHS[p].ar)}<small class="en">${esc(PATHS[p].t)} · Enzymes: ${PATHS[p].steps.filter(x=>x.e).length}</small></a>`).join('')}</div>`:'';
- const st=s=>{if(s.k=='cp')return `<details class="jst cpst" id="st-${s.id}"><summary><span class="dia" style="background:${s.c}"></span><span><b class="en">${esc(s.t)}</b><small>${esc(s.ar)}</small></span><span class="chev">⌄</span></summary><div class="jbody">
-   <div class="pts">${s.en.map(x=>`<div class="pt"><div class="e">${esc(x)}</div></div>`).join('')}</div>
-   <div class="fork"><div class="fk ok"><b>✓ كله تمام</b><span>تعدّي على ${esc(s.ok)}</span></div><div class="fk mid"><b>✗ فيه مشكلة</b><span class="en">${esc(s.bad)}</span></div><div class="fk bad" onclick="goSt('apo')"><b>✗✗ مااتصلحتش</b><span class="en">${esc(s.fail)}</span><u>روح للـ Apoptosis ←</u></div>${s.mut?`<div class="fk can" onclick="goSt('can')"><b>⚠ الفرامل بايظة</b><span class="en">${esc(s.mut)}</span><u>روح للـ Cancer ←</u></div>`:''}</div>
-   <div class="srcl">من: ${s.lec.map(srcTag).join('')}</div></div></details>`;
-  return `<details class="jst" id="st-${s.id}"><summary><span class="dot" style="background:${s.c}">${esc(s.t.replace(' phase','').replace('Daughter cells','✓'))}</span><span><b class="en">${esc(s.t)}</b><small>${esc(s.ar)}</small></span><span class="chev">⌄</span></summary><div class="jbody">
-   <div class="pts">${s.en.map(x=>`<div class="pt"><div class="e">${esc(x)}</div></div>`).join('')}</div>${s.ar2?`<p class="ar2">${esc(s.ar2)}</p>`:''}
-   ${s.where?`<div class="tbl"><table><tr><th>Where</th><th>What</th><th>Lecture</th></tr>${s.where.map(w=>`<tr><td>${esc(w[0])}</td><td>${esc(w[1])}</td><td>${esc(LECNAME[w[2]])}</td></tr>`).join('')}</table></div>`:''}
-   ${s.drv?`<div class="tip en" style="direction:ltr;text-align:left">${esc(s.drv)}</div>`:''}${subBtns(s.sub)}${s.link?NOTE_LINK(s.link):''}
-   <div class="srcl">من: ${s.lec.map(srcTag).join('')}</div></div></details>`};
- const br=b=>`<details class="jst brst" id="st-${b.id}" style="--c:${b.c}"><summary><span class="dot" style="background:${b.c}">${b.id=='apo'?'☠':b.id=='nec'?'💥':'⚠'}</span><span><b class="en">${esc(b.t)}</b><small>${esc(b.ar)}</small></span><span class="chev">⌄</span></summary><div class="jbody">
-  <div class="pts">${b.en.map(x=>`<div class="pt"><div class="e">${esc(x)}</div></div>`).join('')}</div>
-  ${b.hall?`<div class="sl-h">Hallmarks of cancer (8)</div><div class="chips">${b.hall.map((h,i)=>`<span class="chip en">${i+1}. ${esc(h)}</span>`).join('')}</div>`:''}
-  ${subBtns(b.sub)}${b.id=='apo'?`<div class="meet"><div><b>Extrinsic</b><span class="en">TNF → TNFR1 → DISC → caspase-8</span></div><div><b>Intrinsic</b><span class="en">Bax/Bak → cytochrome c → apoptosome → caspase-9</span></div><div class="mt3">⬇ يتقابلوا ⬇</div><div class="mt4 en">Caspase-3 (executioner)</div><div class="mt5 en">caspase-8 → Bid → tBid → mitochondria (the link)</div></div>`:''}
-  ${b.id=='apo'?`<a class="btn sm" href="lec-la.html">شرح المحاضرة كامل</a>`:b.id=='can'?`<a class="btn sm" href="lec-lc.html">شرح المحاضرة كامل</a>`:''}
-  <div class="srcl">من: ${srcTag(b.lec)}</div></div></details>`;
- $('#app').innerHTML=ltNav('journey.html')+`<h1>🗺️ خريطة رحلة الخلية</h1>
- <p class="sub">دي المحاضرات كلها في صورة واحدة. دوس على أي دايرة أو معيّن، وهينزلك على تفاصيله وإنزيماته.</p>
- 
- <div class="mapwrap">${mapSVG()}</div>
- <div class="legend"><span><i style="background:#2456d6"></i>مرحلة</span><span><i class="lg-d"></i>نقطة تفتيش</span><span><i style="background:#c2362b"></i>موت مبرمج</span><span><i style="background:#16202c"></i>سرطان</span></div>
- ${howto('jr2','إزاي تقرا الخريطة',['الدايرة هي دورة الخلية: G1 ← S ← G2 ← M وترجع تاني.','المعيّنات البرتقالي 1 و2 و3 هي الـ checkpoints (نقط التفتيش).','الأسهم الحمرا: لو الضرر مااتصلحش، الخلية بتروح للـ Apoptosis.','السهم الأسود تحت: لو الـ p53 بايظ، الخلية بتعدي بالضرر وممكن تبقى Cancer.','تحت الخريطة كل محطة بتتفتح لوحدها، وجواها «المسارات الفرعية» بالإنزيمات.'])}
- <h2>المحطات بالترتيب</h2><div class="jline">${JOURNEY.map(st).join('')}</div>
- <h2>الفروع: لما الخلية تخرج من الدورة</h2><div class="jline">${BRANCHES.map(br).join('')}</div>
- <div class="card" style="margin-top:16px"><h3>والعضيات والجزيئات فين في الرحلة؟</h3><p class="sub" style="font-size:14.5px">محاضرات 1 لـ 5 هي «الأدوات» اللي الرحلة بتستخدمها:</p>
- <div class="tbl"><table><tr><th>Tool</th><th>Role in the journey</th><th>Lecture</th></tr>
- <tr><td>Nucleus</td><td>DNA replication & transcription</td><td>2</td></tr><tr><td>Nucleolus</td><td>rRNA + ribosomal subunits</td><td>2</td></tr><tr><td>RER / ribosomes</td><td>Protein synthesis</td><td>3</td></tr><tr><td>Golgi</td><td>Packing, modification, secretion</td><td>3</td></tr><tr><td>Mitochondria</td><td>ATP; release pro-apoptotic proteins</td><td>2</td></tr><tr><td>Microtubules (tubulin)</td><td>Spindle fibers in cell division</td><td>3</td></tr><tr><td>mRNA · tRNA · rRNA</td><td>Messenger · carrier · ribosome core</td><td>4</td></tr><tr><td>Plasma membrane</td><td>Receptors (e.g. TNFR1), transport</td><td>5</td></tr></table></div>
- ${NOTE_LINK('الجدول ده بيجمع وظايف مكتوبة في محاضرات 2 و3 و4 و5 جنب بعض عشان تشوف الصورة كاملة. «TNFR1 على الغشاء» من محاضرة الـ Apoptosis: transmembrane receptor.')}</div>`;
- const h=location.hash.slice(1);if(h)setTimeout(()=>goSt(h),300)}
 
 /* ---------- SUB-PATHWAYS ---------- */
 function pagePaths(){
